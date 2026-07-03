@@ -20,20 +20,13 @@ def main():
             print("invalid Credit card number ")
             continue
         
-        #Isolating last digit
-        lastDigit = numlst.pop()
-
         #doubling every other number
         for i in range(0,15,2):
             numlst[i]*=2
-
-        #adding digits bigger than 9
-        for j in numlst:
             if j > 9:
-                numlst[j] = j[0] + j[1]
-
+                numlst[j] -= 9   
         #sum every digit including  last isolated digit
-        summ = sum(numlst) + lastDigit
+        summ = sum(numlst)
 
         #Mod 10 test
         if summ%10 == 0:
